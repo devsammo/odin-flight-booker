@@ -7,3 +7,12 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+Airport.create(airport_code: "lcy")
+Airport.create(airport_code: "lhr")
+Airport.create(airport_code: "ber")
+Airport.create(airport_code: "ygo")
+Airport.create(airport_code: "rmi")
+
+Flight.create(departure_airport_id: 1, arrival_airport_id: 3, flight_time: DateTime.new(2026, 6, 7, 10, 00, 00), flight_duration: DateTime.new(2026, 6, 7, 2, 00, 00))
+Flight.create(departure_airport_id: 1, arrival_airport_id: 5, flight_time: DateTime.new(2026, 6, 7, 9, 00, 00), flight_duration: DateTime.new(2026, 6, 7, 4, 00, 00))
+Flight.create(departure_airport_id: 2, arrival_airport_id: 4, flight_time: DateTime.new(2026, 6, 7, 06, 00, 00), flight_duration: DateTime.new(2026, 6, 7, 2, 00, 00))
