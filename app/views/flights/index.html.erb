@@ -1,27 +1,29 @@
 <h1>flights index</h1>
 
-<div>
-  <h2>Search for a flight:</h2>
+<section>
   <div>
-    <%= form_with model: @flight, method: :get do |form| %>
-      <div>
+    <h2>Search for a flight:</h2>
+    <div>
+      <%= form_with url: flights_path, method: :get do |form| %>
         <%= form.label :departure_airport_id, "Select departure airport:" %>
         <%= form.select :departure_airport_id, options_for_select(@departure_airport_options) %>
-      </div>
-      <div>
         <%= form.label :arrival_airport_id, "Select arrival airport:" %>
         <%= form.select :arrival_airport_id, options_for_select(@arrival_airport_options) %>
-      </div>
-      <div>
-        <%= form.label :number_of_passengers, "Number of tickets:" %>
-        <%= form.select :number_of_passengers, options_for_select(@ticket_options) %>
-      </div>
-      <div>
+        <%= form.label :number_of_passengers, "Number of tickets:" %>          <%= form.select :number_of_passengers, options_for_select(@ticket_options) %>
         <%= form.label :flight_time, "Flight time:" %>
         <%= form.select :flight_time, options_for_select(@flight_time_options) %>
-      </div>
-      <%= submit_tag "Search" %>
-    <% end %>
+        <%= submit_tag "Search Flights" %>
+      <% end %>
+    </div>
   </div>
-  
-</div>
+  <% if @found_flights != [] %>
+    <div>
+      <%= @found_flights.each do |flight| %>
+        <%= form_with url: bookings_new_path, method: :get do |form| %>
+          <p><%= flight.departure_airport.airport_code %> to <%= flight.arrival_airport.airport_code %></p>
+          <%= submit_tag "Select Flight"%>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+</section>
