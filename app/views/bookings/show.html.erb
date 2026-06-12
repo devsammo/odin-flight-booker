@@ -1,0 +1,8 @@
+<h2>Flight Details</h2>
+<p><%= @booking.flight.departure_airport.airport_code %> to <%= @booking.flight.arrival_airport.airport_code %></p>
+
+<h2>Passengers</h2>
+<ul>
+  <%= @booking.passengers.do |passenger| %>
+    <li><%= passenger.name %> (<%= passenger.email %>)</li>
+</ul>

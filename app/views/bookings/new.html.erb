@@ -1,0 +1,18 @@
+<h2>Passenger Information</h2>
+
+<%= form_with model: @booking do |form| %>
+  <%= form.hidden_field :flight_id, value: @flight.id %>
+  
+  <h2>Flight Details</h2>
+  <p><%= flight.departure_airport.airport_code %> to <%= @flight.arrival_airport.airport_code %></p>
+
+  <h2>Passengers</h2>
+  <%= form.fields_for :passengers do |passenger| %>
+    <%= passenger.label :name %>
+    <%= passenger.text_field :name %>
+    <%= passenger.label :email %>
+    <%= passenger.email_field :email %>
+  <% end %>
+
+  <%= form.submit "Book Flight" %>
+<% end %>
