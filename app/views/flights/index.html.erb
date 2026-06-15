@@ -1,6 +1,4 @@
-<h2>Flights</h2>
-
-<section>
+<div>
   <div>
     <h2>Search for a flight:</h2>
     <div>
@@ -23,6 +21,7 @@
   </div>
 
   <% if @flights.any? %>
+  <div>
     <h2>Available Flights</h2>
 
     <%= form_with url: new_booking_path, method: :get do %>
@@ -34,14 +33,14 @@
             <%= radio_button_tag :flight_id, flight.id %>
             <%= label_tag "flight_#{flight.id}", 
             "#{flight.departure_airport.airport_code} to #{flight.arrival_airport.airport_code} 
-            | #{flight.flight_time} 
-            | Duration: #{flight.flight_duration} minutes" %>
+            | Flight time: #{flight.flight_time.to_fs(:short)} 
+            | Duration: #{flight.flight_duration.to_fs(:short)[-5, 5]} hours" %>
           </li>
         <% end %>
       </ul>
 
       <%= submit_tag "Select Flight" %>
-
     <% end %>
+  </div>
   <% end %>
-</section>
+</div>
